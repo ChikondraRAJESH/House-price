@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Predictor</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; padding: 20px; }
+        h1 { text-align:center; color:#333; }
+        form { background:#fff; padding:20px; border-radius:10px; max-width:600px; margin:auto; box-shadow:0px 0px 10px #aaa; }
+        input[type=number] { width:100%; padding:8px; margin:5px 0; border-radius:5px; border:1px solid #ccc; }
+        input[type=submit] { background:#4CAF50; color:white; padding:10px; border:none; border-radius:5px; cursor:pointer; width:100%; }
+        input[type=submit]:hover { background:#45a049; }
+        a { text-decoration:none; color:#4CAF50; display:inline-block; margin-top:10px; }
+        .flash { color:red; text-align:center; }
+    </style>
+</head>
+<body>
+    <h1>House Price Predictor</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="flash">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form action="/predict" method="post">
+        <input type="number" step="any" name="CRIM" placeholder="CRIM" required>
+        <input type="number" step="any" name="ZN" placeholder="ZN" required>
+        <input type="number" step="any" name="INDUS" placeholder="INDUS" required>
+        <input type="number" step="any" name="CHAS" placeholder="CHAS (0 or 1)" required>
+        <input type="number" step="any" name="NOX" placeholder="NOX" required>
+        <input type="number" step="any" name="RM" placeholder="RM" required>
+        <input type="number" step="any" name="AGE" placeholder="AGE" required>
+        <input type="number" step="any" name="DIS" placeholder="DIS" required>
+        <input type="number" step="any" name="RAD" placeholder="RAD" required>
+        <input type="number" step="any" name="TAX" placeholder="TAX" required>
+        <input type="number" step="any" name="PTRATIO" placeholder="PTRATIO" required>
+        <input type="number" step="any" name="B" placeholder="B" required>
+        <input type="number" step="any" name="LSTAT" placeholder="LSTAT" required>
+        <input type="submit" value="Predict Price">
+    </form>
+    <p style="text-align:center;"><a href="/login">Login</a> | <a href="/register">Register</a></p>
+</body>
+</html>
